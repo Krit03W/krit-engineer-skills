@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-18-8b5cf6?style=flat-square" alt="18 skills">
+  <img src="https://img.shields.io/badge/skills-19-8b5cf6?style=flat-square" alt="19 skills">
   <img src="https://img.shields.io/badge/format-SKILL.md-60a5fa?style=flat-square" alt="SKILL.md format">
   <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Copilot-38bdf8?style=flat-square" alt="Works with Claude Code, Codex, Cursor, Copilot">
   <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square" alt="MIT license">
@@ -101,6 +101,15 @@ further for that kind of work:
 | **`research`** | Hands a research question to a background agent that reads primary sources and writes cited findings to a Markdown file, so you can keep working. |
 | **`codebase-design`** | Shared vocabulary for designing deep modules (module, interface, depth, seam, adapter, leverage, locality). Used by `improve-codebase-architecture`, and useful directly whenever a module's interface needs shaping. |
 | **`prototype`** | Builds throwaway code to answer a design question: a single HTML file to sanity-check a state model, or several toggleable UI variations to answer "what should this look like?" |
+
+### 🖌️ UI polish
+
+Vendored unchanged from upstream, with an `UPSTREAM.md` holding the pinned
+commit and how to update it.
+
+| Skill | Source | What it does |
+|---|---|---|
+| **`unslop`** | [heydamir/unslop](https://github.com/heydamir/unslop) · CC BY 4.0 | Turns vibecoded, AI-looking UI (purple gradients, glows, emoji labels, uneven spacing) into a designed interface with its own character. Audits the screen, sets a direction from the product, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order. Optional scripts need Playwright (and ffmpeg for the story video). Created by Damir Sokolovsky. |
 
 ### 🛡️ Security
 
