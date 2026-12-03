@@ -1,0 +1,46 @@
+name: Upstream check
+
+# Once a month, check whether the vendored skills (folders with an
+# UPSTREAM.md) have changed upstream. If any have, open an issue, or update
+# the one already open. Nothing is changed in the repo itself.
+on:
+  schedule:
+    - cron: "0 2 1 * *" # 02:00 UTC on the 1st of each month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare vendored skills with upstream
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          bash scripts/check-upstream.sh > report.md
+          code=$?
+          set -e
+          cat report.md
+          if [ "$code" -eq 10 ]; then echo "outdated=true" >> "$GITHUB_OUTPUT";
+          elif [ "$code" -ne 0 ]; then exit "$code"; fi
+
+      - name: Open or update the tracking issue
+        if: steps.check.outputs.outdated == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Vendored skills have upstream changes"
+          existing=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --body-file report.md
+            echo "Updated #$existing"
+          else
+            gh issue create --title "$title" --body-file report.md
+          fi
