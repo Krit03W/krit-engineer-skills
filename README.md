@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-19-8b5cf6?style=flat-square" alt="19 skills">
+  <img src="https://img.shields.io/badge/skills-20-8b5cf6?style=flat-square" alt="20 skills">
   <img src="https://img.shields.io/badge/format-SKILL.md-60a5fa?style=flat-square" alt="SKILL.md format">
   <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Copilot-38bdf8?style=flat-square" alt="Works with Claude Code, Codex, Cursor, Copilot">
   <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square" alt="MIT license">
@@ -110,6 +110,12 @@ commit and how to update it.
 | Skill | Source | What it does |
 |---|---|---|
 | **`unslop`** | [heydamir/unslop](https://github.com/heydamir/unslop) · CC BY 4.0 | Turns vibecoded, AI-looking UI (purple gradients, glows, emoji labels, uneven spacing) into a designed interface with its own character. Audits the screen, sets a direction from the product, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order. Optional scripts need Playwright (and ffmpeg for the story video). Created by Damir Sokolovsky. |
+
+### 📄 Documents
+
+| Skill | Invoked by | What it does |
+|---|---|---|
+| **`report-writing`** | model or you | Writes formal Thai reports that read as made by a careful person: deliverable reports for a contract (เอกสารส่งมอบงาน, Inception / Progress / Final), monthly progress reports, test and technical reports, decision summaries. Leads with the status and decisions, ties every claim to evidence, and builds an A4 PDF in a plain blue-and-ink print style: framed cover with a series track, auto TOC and lists, chapter-page numbers (2-6), Gantt, progress/status tables, compliance matrix with self-filling page references. Two example PDFs in `examples/`. Needs Python with `beautifulsoup4`, `pymupdf`, `playwright`, plus Chrome and TH Sarabun New. |
 
 ### 🛡️ Security
 

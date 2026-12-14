@@ -1,0 +1,245 @@
+/* report-writing — formal Thai report (รายงาน), A4 print
+   Look: plain printed paper. TH Sarabun, black ink, one calm mid blue for
+   structure, pale blue fills, hairline rules. Colour appears only where it means
+   something (pass/fail, late, milestone). No gradients, no shadows, no
+   rounded cards, no emoji. */
+
+@page { size: A4; }
+
+:root {
+  --ink: #111;
+  --muted: #555;
+  --ink-2: #2a5f8f;     /* the one structural tone: cover frame, table headers, title rules */
+  --ink-2-2: #4a7fae;   /* secondary fill (gantt weeks row) */
+  --tint: #e7eef6;      /* group rows, soft headers */
+  --tint-2: #f3f7fb;    /* zebra */
+  --rule: #9aa8b6;      /* hairline */
+  --ok: #2d6a3e;        /* semantic only: pass / done */
+  --better: #2a5f8f;
+  --warn: #8a5a00;      /* semantic only: in progress / partial */
+  --fail: #9b2226;      /* semantic only: fail / late / milestone */
+  --font: "TH Sarabun New", "TH SarabunPSK", "Sarabun", sans-serif;
+  --mono: "Menlo", "Consolas", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16pt;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+/* ---------- running text ---------- */
+p { margin: 0 0 6pt; text-align: justify; text-indent: 1.25cm; }
+p.flush, li p, td p, th p { text-indent: 0; }
+strong, b { font-weight: 700; }
+a { color: inherit; text-decoration: none; }
+.en { font-size: 0.94em; }            /* English words inside Thai text */
+.note { font-size: 14pt; color: var(--muted); text-indent: 0; }
+.note::before { content: "หมายเหตุ: "; font-weight: 700; color: var(--ink); }
+.ref-tor { white-space: nowrap; }     /* (TOR ข้อ 7.2.1) */
+
+/* ---------- headings ---------- */
+h1, h2, h3, h4 { font-weight: 700; margin: 0; break-after: avoid; page-break-after: avoid; }
+
+/* chapter title: number hangs to the left of a wrapped title */
+section.chapter > h1 {
+  font-size: 20pt; line-height: 1.2;
+  margin: 0 0 10pt;
+  padding-left: 1.4em; text-indent: -1.4em;
+}
+section.chapter h2 { font-size: 18pt; margin: 12pt 0 4pt; padding-left: 2.1em; text-indent: -2.1em; }
+section.chapter h3 { font-size: 16pt; margin: 8pt 0 2pt 0.6cm; padding-left: 2.6em; text-indent: -2.6em; }
+section.chapter h4 { font-size: 16pt; margin: 6pt 0 2pt 1.2cm; }
+
+/* front-matter section title: light band across the text block */
+section.front > h1, section.chapter.banded > h1 {
+  font-size: 20pt; color: var(--ink-2); text-indent: 0; padding: 0 0 3pt; margin: 0 0 10pt;
+  border-bottom: 1pt solid var(--ink-2);
+}
+section.chapter > h1 .num, section.chapter h2 .num, section.chapter h3 .num { color: var(--ink-2); }
+section.front h2 { font-size: 17pt; margin: 10pt 0 2pt; }
+section.front h3 { font-size: 16pt; margin: 6pt 0 2pt 0.6cm; }
+
+section.front + section.front,
+.break { break-before: page; page-break-before: always; }
+
+/* ---------- lists ---------- */
+ul, ol { margin: 0 0 6pt; padding-left: 1.9cm; }
+li { margin: 0 0 2pt; text-align: left; }
+ul { list-style: disc; }
+ul.dash { list-style: none; }
+ul.dash > li::before { content: "– "; margin-left: -0.7em; }
+ol.paren { list-style: none; counter-reset: p; }
+ol.paren > li { counter-increment: p; }
+ol.paren > li::before { content: counter(p) ") "; margin-left: -1.3em; display: inline-block; width: 1.3em; }
+ol.alpha { list-style: none; counter-reset: a; }
+ol.alpha > li { counter-increment: a; }
+ol.alpha > li::before { content: counter(a, lower-alpha) ") "; margin-left: -1.3em; display: inline-block; width: 1.3em; }
+ol.roman { list-style: none; counter-reset: r; }
+ol.roman > li { counter-increment: r; }
+ol.roman > li::before { content: counter(r, upper-roman) ". "; margin-left: -1.6em; display: inline-block; width: 1.6em; }
+/* TOR-style numbered items: <ol class="tor"><li data-no="7.2.1">… */
+ol.tor { list-style: none; padding-left: 1.25cm; }
+ol.tor > li { padding-left: 3.2em; text-indent: -3.2em; }
+ol.tor > li::before { content: attr(data-no) " "; display: inline-block; min-width: 3.2em; text-indent: 0; }
+ol.tor ol.tor { padding-left: 1.0cm; }
+
+/* ---------- tables ---------- */
+table {
+  width: 100%; border-collapse: collapse; margin: 4pt 0 12pt;
+  font-size: 14pt; line-height: 1.15;
+}
+caption {
+  caption-side: top; font-size: 16pt; font-weight: 700; padding: 0 0 4pt; text-align: center;
+}
+th, td { border: 0.75pt solid var(--rule); padding: 3pt 6pt; vertical-align: top; text-align: left; }
+th { font-weight: 700; text-align: center; vertical-align: middle; }
+thead th { background: var(--ink-2); color: #fff; border-color: var(--ink-2); }
+thead { display: table-header-group; }   /* repeat header on every page */
+tr { break-inside: avoid; page-break-inside: avoid; }
+table.keep { break-inside: avoid; page-break-inside: avoid; }   /* short tables: never split */
+td.c, th.c { text-align: center; }
+td.r, th.r { text-align: right; }
+td.nowrap { white-space: nowrap; }
+tr.group td { background: var(--tint); font-weight: 700; }
+
+table.zebra tbody tr:nth-child(odd) td { background: var(--tint-2); }
+table.plain thead th { background: #e7eef6; color: var(--ink); border-color: var(--rule); }
+table.soft thead th { background: var(--tint); color: var(--ink-2); border-color: var(--rule); }
+
+/* compliance matrix: scope | what we delivered | status + page */
+table.compliance td:nth-child(1) { width: 44%; }
+table.compliance td:nth-child(2) { width: 34%; text-align: center; }
+table.compliance td:nth-child(3) { width: 22%; text-align: center; }
+table.compliance tbody tr:nth-child(odd) td { background: var(--tint-2); }
+.status { display: block; font-weight: 700; }
+.status.ok { color: var(--ok); }
+.status.better { color: var(--better); }
+.status.partial { color: var(--warn); }
+
+/* ---------- progress / status ---------- */
+/* <span class="st done">แล้วเสร็จ</span> · doing · todo · late */
+.st { font-weight: 700; white-space: nowrap; }
+.st.done { color: var(--ok); }
+.st.doing { color: var(--warn); }
+.st.todo { color: var(--muted); font-weight: 400; }
+.st.late { color: var(--fail); }
+/* <span class="pct" style="--p:68">68%</span> — number plus a thin bar under it */
+.pct { display: inline-block; min-width: 16mm; text-align: right; font-variant-numeric: tabular-nums; }
+.pct::after {
+  content: ""; display: block; height: 1.6mm; margin-top: 0.6mm;
+  background: linear-gradient(to right, var(--ink-2) calc(var(--p) * 1%), #dcdcdc 0);
+}
+.pct.late::after { background: linear-gradient(to right, var(--fail) calc(var(--p) * 1%), #dcdcdc 0); }
+/* summary figures row for an executive summary: label over a number */
+.figures { display: flex; gap: 0; margin: 6pt 0 12pt; border-top: 1pt solid var(--ink-2); border-bottom: 0.75pt solid var(--rule); }
+.figures > div { flex: 1; padding: 5pt 8pt 6pt; border-left: 0.75pt solid #d4d4d4; }
+.figures > div:first-child { border-left: 0; }
+.figures .k { font-size: 13pt; color: var(--muted); line-height: 1.1; }
+.figures .v { font-size: 24pt; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.figures .d { font-size: 12.5pt; color: var(--muted); line-height: 1.1; }
+.status.fail { color: var(--fail); }
+.pageref { white-space: nowrap; }
+
+.pass { color: var(--ok); font-weight: 700; }
+.fail { color: var(--fail); font-weight: 700; }
+
+/* ---------- figures ---------- */
+figure { margin: 8pt 0 12pt; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+figure img, figure svg { max-width: 100%; max-height: 190mm; border: 0.75pt solid #bfbfbf; }
+figure.bare img, figure.bare svg { border: 0; }
+figure.half img { max-width: 62%; }
+figcaption { font-size: 16pt; font-weight: 700; margin-top: 4pt; }
+.figrow { display: flex; gap: 6mm; justify-content: center; }
+.figrow figure { flex: 1; }
+
+/* ---------- code / prompts ---------- */
+pre, code { font-family: var(--mono); }
+pre {
+  font-size: 9.5pt; line-height: 1.35; background: #f4f4f4; border: 0.75pt solid #d0d0d0;
+  padding: 6pt 8pt; margin: 4pt 0 10pt; white-space: pre-wrap; word-break: break-word;
+  break-inside: avoid;
+}
+p code, li code, td code { font-size: 0.8em; background: #f1f1f1; padding: 0 2pt; }
+
+/* ---------- gantt (built by build.py from JSON) ---------- */
+table.gantt { font-size: 10.5pt; line-height: 1.1; table-layout: fixed; }
+table.gantt th, table.gantt td { padding: 1.5pt 3pt; border-color: #a6a6a6; }
+table.gantt thead th { background: var(--ink-2); border-color: var(--ink-2); }
+table.gantt thead tr.weeks th { background: var(--ink-2-2); font-weight: 400; font-size: 9pt; padding: 1pt 0; }
+table.gantt td.no { text-align: center; width: 9mm; }
+table.gantt td.task { width: 62mm; }
+table.gantt td.w { padding: 0; }
+table.gantt tr.phase td { background: var(--tint); font-weight: 700; }
+table.gantt td.on { background: #7fa6cc; }
+table.gantt tr.phase td.on { background: var(--ink-2); }
+table.gantt tr.task.alt td.on { background: #b9cfe4; }
+table.gantt tr.deliver td.on { background: var(--fail); }
+table.gantt caption { font-size: 16pt; }
+.gantt-legend { font-size: 12pt; text-align: right; margin-top: -8pt; }
+.gantt-legend i { display: inline-block; width: 10mm; height: 3.2mm; vertical-align: middle; margin: 0 2mm 0 6mm; }
+
+/* ---------- signature block ---------- */
+.signatures { display: flex; justify-content: space-around; margin: 28pt 0 8pt; break-inside: avoid; }
+.signatures .sig { width: 44%; text-align: center; }
+.signatures .line { margin: 26pt 0 2pt; }
+.signatures .line::before { content: "ลงชื่อ ......................................................"; }
+.signatures .role { color: var(--muted); }
+
+/* ---------- generated: TOC / lists / revision ---------- */
+.gen h1 { font-size: 20pt; text-align: center; margin: 0 0 4pt; }
+.gen h1 { color: var(--ink-2); }
+.gen .pagehead { text-align: right; font-weight: 700; font-size: 15pt; border-bottom: 1pt solid var(--ink-2); }
+.toc { font-size: 15pt; line-height: 1.2; }
+.toc .row { display: flex; align-items: flex-end; margin: 1.5pt 0; }
+.toc .t { flex: 0 1 auto; }
+.toc .dots { flex: 1 1 auto; border-bottom: 1.2pt dotted var(--rule); margin: 0 3pt 4pt; min-width: 8mm; }
+.toc .pg { flex: 0 0 auto; min-width: 10mm; text-align: right; }
+.toc .l1 { font-weight: 700; margin-top: 3pt; }
+.toc .l1 .t { padding-left: 1.5em; text-indent: -1.5em; }
+.toc .l2 { padding-left: 1.0em; }
+.toc .l3 { padding-left: 2.0em; }
+.toc .lf { padding-left: 0; }
+.toc .lf .t { padding-left: 5.2em; text-indent: -5.2em; }
+.toc .lf b { display: inline-block; min-width: 5.2em; text-indent: 0; font-weight: 400; }
+
+table.revisions { font-size: 14pt; }
+table.revisions caption { font-size: 20pt; color: var(--ink-2); text-align: center; padding: 0 0 6pt; }
+table.revisions thead th { background: var(--tint); color: var(--ink); border-color: var(--rule); }
+table.revisions td { height: 8mm; }
+
+/* ---------- cover: centred, double ruled frame ---------- */
+.cover { position: relative; width: 210mm; height: 297mm; overflow: hidden; }
+.cover .frame { position: absolute; inset: 14mm; border: 1.5pt solid var(--ink-2); }
+.cover .frame::after { content: ""; position: absolute; inset: 1.6mm; border: 0.5pt solid var(--ink-2); }
+.cover .inner {
+  position: absolute; inset: 14mm; padding: 22mm 24mm 20mm;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.cover .client img { height: 30mm; margin-bottom: 4mm; }
+.cover .client .name { font-size: 20pt; font-weight: 700; line-height: 1.15; }
+.cover .client .name-en { font-size: 14pt; color: var(--muted); line-height: 1.15; }
+.cover .install { margin-top: auto; font-size: 16pt; color: var(--ink-2); line-height: 1.2; }
+.cover .track { display: flex; gap: 1.6mm; justify-content: center; margin-top: 2.4mm; }
+.cover .track i { width: 9mm; height: 1.8mm; border: 0.75pt solid var(--ink-2); }
+.cover .track i.done { background: var(--ink-2); }
+.cover .report { margin-top: 9mm; font-size: 30pt; font-weight: 700; line-height: 1.15; }
+.cover .report-en { font-size: 18pt; color: var(--muted); line-height: 1.2; }
+.cover .rule { width: 28mm; border-top: 1.5pt solid var(--ink-2); margin: 7mm 0; }
+.cover .project { font-size: 19pt; font-weight: 700; line-height: 1.3; max-width: 136mm; text-wrap: balance; }
+.cover .contract { font-size: 15pt; margin-top: 5mm; color: var(--muted); }
+.cover .by { margin-top: auto; }
+.cover .by .lbl { font-size: 15pt; color: var(--muted); }
+.cover .by img { height: 14mm; margin: 2mm 0; }
+.cover .by .name { font-size: 18pt; font-weight: 700; line-height: 1.2; }
+.cover .by .name-en { font-size: 13pt; color: var(--muted); }
+.cover .by .date { font-size: 15pt; margin-top: 4mm; }
+
+/* footer signature: installment track, also built into the page footer */
+/* invisible page markers used by build.py; absolutely positioned so they never move layout */
+h1, h2, h3, figure, table { position: relative; }
+.mk { position: absolute; left: 2pt; top: 3pt; font-size: 1pt; color: #fff; line-height: 1; text-indent: 0; padding: 0; margin: 0; white-space: nowrap; }
