@@ -112,6 +112,12 @@ commit and how to update it.
 |---|---|---|
 | **`unslop`** | [heydamir/unslop](https://github.com/heydamir/unslop) · CC BY 4.0 | Turns vibecoded, AI-looking UI (purple gradients, glows, emoji labels, uneven spacing) into a designed interface with its own character. Audits the screen, sets a direction from the product, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order. Optional scripts need Playwright (and ffmpeg for the story video). Created by Damir Sokolovsky. |
 
+### 📄 Documents
+
+| Skill | Invoked by | What it does |
+|---|---|---|
+| **`report-writing`** | model or you | Writes formal Thai reports that read as made by a careful person: deliverable reports for a contract (เอกสารส่งมอบงาน, Inception / Progress / Final), monthly progress reports, test and technical reports, decision summaries. Leads with the status and decisions, ties every claim to evidence, and builds an A4 PDF in a plain blue-and-ink print style: framed cover with a series track, auto TOC and lists, chapter-page numbers (2-6), Gantt, progress/status tables, compliance matrix with self-filling page references. Two example PDFs in `examples/`. Needs Python with `beautifulsoup4`, `pymupdf`, `playwright`, plus Chrome and TH Sarabun New. |
+
 ### 🛡️ Security
 
 Vendored unchanged from their upstream repos. Each folder has an
