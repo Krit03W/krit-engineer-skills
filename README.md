@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-19-8b5cf6?style=flat-square" alt="19 skills">
+  <img src="https://img.shields.io/badge/skills-20-8b5cf6?style=flat-square" alt="20 skills">
   <img src="https://img.shields.io/badge/format-SKILL.md-60a5fa?style=flat-square" alt="SKILL.md format">
   <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Copilot-38bdf8?style=flat-square" alt="Works with Claude Code, Codex, Cursor, Copilot">
   <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square" alt="MIT license">
@@ -101,6 +101,7 @@ further for that kind of work:
 | **`research`** | Hands a research question to a background agent that reads primary sources and writes cited findings to a Markdown file, so you can keep working. |
 | **`codebase-design`** | Shared vocabulary for designing deep modules (module, interface, depth, seam, adapter, leverage, locality). Used by `improve-codebase-architecture`, and useful directly whenever a module's interface needs shaping. |
 | **`prototype`** | Builds throwaway code to answer a design question: a single HTML file to sanity-check a state model, or several toggleable UI variations to answer "what should this look like?" |
+| **[`product-video`](skills/product-video/SKILL.md)** | Creates and revises product demos, app walkthroughs and launch videos with editable HyperFrames scenes, Thai subtitles and optional preservation of the original audio. |
 
 ### 🖌️ UI polish
 
@@ -134,6 +135,11 @@ Vendored unchanged from their upstream repos. Each folder has an
   is still a shallow, hard-to-change mess.
 
 ## 📋 Requirements
+
+- **`product-video`** uses Python 3 for the bundled helpers, Node.js and
+  HyperFrames for rendering, and FFmpeg with FFprobe for media export.
+  See the [production guide](skills/product-video/references/production.md)
+  for the sample brief and export commands.
 
 - **`gh` CLI**, installed and authenticated (`gh auth status`), for GitHub
   issue creation, or **`glab`** for GitLab. Without either, `to-tickets`
