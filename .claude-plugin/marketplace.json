@@ -1,0 +1,14 @@
+{
+  "name": "krit-engineer-skills",
+  "owner": {
+    "name": "Krit03W"
+  },
+  "plugins": [
+    {
+      "name": "krit",
+      "source": "./",
+      "description": "Turn a product idea into a spec, issues, tested code and a review. Includes tools for research, agent development and product demos."
+    }
+  ],
+  "description": "Krit Engineering Skills for planning, implementation, testing and review."
+}

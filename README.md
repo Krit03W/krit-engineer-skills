@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://skills.sh/krit03w/krit-engineer-skills"><img src="https://skills.sh/b/krit03w/krit-engineer-skills" alt="Install count on skills.sh"></a>
   <img src="https://img.shields.io/badge/skills-20-8b5cf6?style=flat-square" alt="20 skills">
   <img src="https://img.shields.io/badge/format-SKILL.md-60a5fa?style=flat-square" alt="SKILL.md format">
   <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Copilot-38bdf8?style=flat-square" alt="Works with Claude Code, Codex, Cursor, Copilot">
@@ -32,18 +33,82 @@ the rest.
 
 ## 🚀 Quickstart
 
+Choose one installation method per agent. Installing the same skills directly
+and through a plugin can give you duplicate entries. All three methods use
+the same [skills directory](skills/). Each code block has a copy button on GitHub.
+
+### skills.sh
+
+[Browse the catalog](https://skills.sh/krit03w/krit-engineer-skills).
+With Node.js installed, run this from your project to choose skills and agents.
+
 ```bash
 npx skills@latest add Krit03W/krit-engineer-skills
 ```
 
-> [!TIP]
-> Run **`/setup-krit-skills`** first. Every other skill reads the config it writes.
+To install every skill for your user account in Codex and Claude Code, run this instead.
 
-| Want to… | Run |
+```bash
+npx skills@latest add Krit03W/krit-engineer-skills --skill "*" --global --agent codex claude-code -y
+```
+
+| Task | Command |
 |---|---|
-| See what's inside without installing | `npx skills@latest add Krit03W/krit-engineer-skills --list` |
-| Install one skill | `npx skills@latest add Krit03W/krit-engineer-skills --skill to-tickets` |
-| Install for every project (user-level) | add `--global` |
+| Preview the list | `npx skills@latest add Krit03W/krit-engineer-skills --list` |
+| Install one skill in the current project | `npx skills@latest add Krit03W/krit-engineer-skills --skill product-video` |
+| Update this global collection | `npx skills@latest update -g --source Krit03W/krit-engineer-skills` |
+
+### Claude Code Marketplace
+
+Run both lines in a terminal to register this GitHub marketplace and install the bundle.
+
+```bash
+claude plugin marketplace add Krit03W/krit-engineer-skills
+claude plugin install krit@krit-engineer-skills
+```
+
+Check the inventory with `claude plugin details krit@krit-engineer-skills`.
+In a fresh Claude Code session, run `/krit:setup-krit-skills`.
+
+To update the plugin, run these commands.
+
+```bash
+claude plugin marketplace update krit-engineer-skills
+claude plugin update krit@krit-engineer-skills
+```
+
+### Codex Plugins
+
+Use a Codex CLI with `codex plugin` support. Register the marketplace and install the bundle.
+
+```bash
+codex plugin marketplace add Krit03W/krit-engineer-skills
+codex plugin add krit@krit-engineer-skills
+```
+
+Check `codex plugin list` for `krit@krit-engineer-skills`. Start a new
+Codex session and select `$krit:setup-krit-skills` from the skills menu.
+Restart the desktop app if the catalog is already open.
+
+To refresh the marketplace and install the latest version, run these commands.
+
+```bash
+codex plugin marketplace upgrade krit-engineer-skills
+codex plugin add krit@krit-engineer-skills
+```
+
+### First project
+
+Run setup once in each project that uses the engineering workflow. It records
+the tracker, labels and document paths in `CONTEXT.md`. The examples below
+use short skill names. Use the matching prefix for your installation.
+
+| Installation | Claude Code | Codex |
+|---|---|---|
+| skills.sh | `/setup-krit-skills` | `$setup-krit-skills` |
+| Plugin | `/krit:setup-krit-skills` | `$krit:setup-krit-skills` |
+
+See [requirements](#-requirements) for external tools used by individual skills.
 
 ## 🧭 The core flow
 
@@ -149,6 +214,12 @@ Vendored unchanged from their upstream repos. Each folder has an
   skills.
 
 ## 🤝 Contributing / forking
+
+Add new skills to a group in [skills.sh.json](skills.sh.json) and update
+the skill count above. Both plugin catalogs point to the repository root.
+When releasing changes, bump the version in `package.json`, `plugin.json`
+and `.claude-plugin/plugin.json` together so cached installs can update.
+Run `node scripts/check-distribution.mjs` before publishing.
 
 Each skill lives at `skills/<skill-name>/SKILL.md`, and the folder name must
 match the `name:` field in that file's frontmatter. See

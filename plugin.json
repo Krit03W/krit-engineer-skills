@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "krit",
+  "version": "0.1.0",
+  "description": "Turn a product idea into a spec, issues, tested code and a review. Includes tools for research, agent development and product demos.",
+  "author": {
+    "name": "Krit03W",
+    "url": "https://github.com/Krit03W"
+  },
+  "homepage": "https://github.com/Krit03W/krit-engineer-skills",
+  "repository": "https://github.com/Krit03W/krit-engineer-skills",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "code-review",
+    "testing",
+    "product-video"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Krit Engineering Skills",
+        "shortDescription": "Plan, build, test and review software with a shared set of skills.",
+        "developerName": "Krit03W",
+        "category": "Developer Tools",
+        "brandColor": "#7C3AED",
+        "defaultPrompt": [
+          "Set up this repository for the Krit engineering workflow.",
+          "Turn the agreed design into a spec.",
+          "Review this change against its acceptance criteria."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "krit",
+  "version": "0.1.0",
+  "description": "Turn a product idea into a spec, issues, tested code and a review. Includes tools for research, agent development and product demos.",
+  "author": {
+    "name": "Krit03W",
+    "url": "https://github.com/Krit03W"
+  },
+  "homepage": "https://github.com/Krit03W/krit-engineer-skills",
+  "repository": "https://github.com/Krit03W/krit-engineer-skills",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "code-review",
+    "testing",
+    "product-video"
+  ],
+  "icon": "./assets/icon.png"
+}
