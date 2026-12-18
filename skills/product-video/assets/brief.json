@@ -1,0 +1,14 @@
+{
+  "brand":"ตัวอย่าง",
+  "font":"brand.ttf",
+  "colors":["#102754","#234AB5","#FFDB79"],
+  "fps":30,
+  "layout":"landscape",
+  "seconds":12,
+  "shots":[
+    {"id":"open","start":0,"kind":"hero","image":"product.png","label":"งานเอกสาร","headline":["ทุกหน้า","ในที่เดียว"]},
+    {"id":"proof","start":3,"kind":"detail","image":"before.jpg","after":"after.jpg","change":1.2,"focus":[60,46,1.65],"label":"แก้ไขข้อความ","headline":["พิมพ์ตรงบรรทัด","ที่ต้องการ"]},
+    {"id":"close","start":8,"kind":"cta","image":"logo.png","label":"ตัวอย่าง","headline":["ทดลองใช้งาน","example.com"]}
+  ],
+  "captions":[[0.1,2.9,"จัดการเอกสารทุกหน้าในที่เดียว"],[3.2,7.9,"เลือกบรรทัดที่ต้องการแล้วพิมพ์ได้เลย"],[8.2,11.6,"ทดลองใช้งานได้แล้ววันนี้"]]
+}
